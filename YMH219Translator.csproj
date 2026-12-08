@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YMH219Translator</RootNamespace>
+    <AssemblyName>YMH219Translator</AssemblyName>
+    <Product>Çok Dilli Sözlük ve Çeviri Uygulaması</Product>
+  </PropertyGroup>
+
+  <!-- Harici NuGet paketi yok: HttpClient (System.Net.Http) ve System.Text.Json .NET ile birlikte gelir. -->
+
+</Project>
