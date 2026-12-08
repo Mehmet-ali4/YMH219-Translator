@@ -193,6 +193,14 @@ namespace YMH219Translator
                         message += string.Format(CultureInfo.CurrentCulture, AppConstants.ErrServiceDetailFormat, details);
                     }
 
+                    // Otomatik algılamada metin zaten hedef dildeyse servis "PLEASE SELECT TWO
+                    // DISTINCT LANGUAGES" döndürür (gerçek çağrıyla gözlemlendi); Türkçe ipucu ekle.
+                    if (from.IsAutoDetect
+                        && details.Contains(AppConstants.ApiDistinctLanguagesMarker, StringComparison.OrdinalIgnoreCase))
+                    {
+                        message += " " + AppConstants.ErrAutoDetectSameLanguageHint;
+                    }
+
                     throw new TranslationException(TranslationErrorKind.ServiceError, message);
                 }
 
@@ -265,7 +273,24 @@ namespace YMH219Translator
                 return from;
             }
 
-            return LanguageCatalog.FindByCode(detectedCode) ?? new Language(detectedCode, detectedCode);
+            Language? exact = LanguageCatalog.FindByCode(detectedCode);
+            if (exact is not null)
+            {
+                return exact;
+            }
+
+            // Servis "en-GB" gibi bölge alt kodlu dönerse iki harfli ana kodu da dene.
+            int dashIndex = detectedCode.IndexOf('-');
+            if (dashIndex > 0)
+            {
+                Language? byPrefix = LanguageCatalog.FindByCode(detectedCode[..dashIndex]);
+                if (byPrefix is not null)
+                {
+                    return byPrefix;
+                }
+            }
+
+            return new Language(detectedCode, detectedCode);
         }
 
         private static bool ContainsQuotaWarning(string? text) =>

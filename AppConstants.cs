@@ -63,6 +63,8 @@ namespace YMH219Translator
         public const string ErrTimeout = "Çeviri servisi zamanında yanıt vermedi (zaman aşımı). Lütfen tekrar deneyin.";
         public const string ErrServiceFormat = "Çeviri servisi isteği işleyemedi (durum kodu: {0}).";
         public const string ErrServiceDetailFormat = " Servis açıklaması: {0}";
+        public const string ApiDistinctLanguagesMarker = "DISTINCT LANGUAGES";
+        public const string ErrAutoDetectSameLanguageHint = "Algılanan dil hedef dille aynı olabilir; farklı bir hedef dil seçin.";
         public const string ErrQuotaExceeded = "Günlük ücretsiz çeviri kotası doldu, yarın tekrar deneyin.";
         public const string ErrInvalidResponse = "Çeviri servisinden beklenmeyen veya bozuk bir yanıt alındı.";
         public const string ErrEmptyText = "Lütfen çevrilecek bir metin girin.";
