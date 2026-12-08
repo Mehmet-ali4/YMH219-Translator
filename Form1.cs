@@ -331,6 +331,7 @@ namespace YMH219Translator
                 return;
             }
 
+            progressBar.Visible = false;
             SetStatus(AppConstants.StatusErrorPrefix + message, AppConstants.ColorError);
             MessageBox.Show(this, message,
                 isWarning ? AppConstants.MsgTitleWarning : AppConstants.MsgTitleError,

@@ -81,10 +81,10 @@ Her sınıf tek sorumluluk ilkesine uygun olarak ayrı bir `.cs` dosyasında yer
 ## Ekran Görüntüleri
 
 ### 1. Başarılı Çeviri ve Çeviri Geçmişi Listesi
-![](docs/screenshots/basarili-ceviri-ve-gecmis.png)
+![Başarılı çeviri ve çeviri geçmişi listesi](docs/screenshots/basarili-ceviri-ve-gecmis.png)
 
 ### 2. Çevrimdışı (İnternet Bağlantısı Yokken) Hata Mesajı
-![](docs/screenshots/cevrimdisi-hata.png)
+![Çevrimdışı hata mesajı](docs/screenshots/cevrimdisi-hata.png)
 
 ---
 
